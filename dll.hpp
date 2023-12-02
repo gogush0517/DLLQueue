@@ -2,18 +2,28 @@
 #define __DLL_H__
 
 #include "dnode.hpp"
+#include <iterator>
+
+template <typename T>
 
 class dll {
   public:
-    void list_insert(dnode *prev_ptr, const int &entry);
-    void list_remove(dnode *target_ptr);
-    dnode *list_search(dnode *head_ptr, const int &target);
-    void list_copy(const dnode *source_ptr, dnode *&head_ptr, dnode *&tail_ptr);
-    void list_clear(dnode *&head_ptr);
+    dll();
+    ~dll();
+    void push_front(const T &val);
+    void push_back(const T &val);
+    void pop_front();
+    void pop_back();
+    std::size_t size() const;
+    bool empty() const;
+    dnode<T> &begin() const;
+    dnode<T> &end() const;
+    void clear();
 
   private:
-    dnode *head_ptr;
-    dnode *tail_ptr;
+    dnode<T> *head_ptr;
+    dnode<T> *tail_ptr;
+    std::size_t list_size;
 };
 
 #endif

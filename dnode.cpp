@@ -1,19 +1,25 @@
 #include "dnode.hpp"
 
-dnode::dnode(int init_data, dnode *init_prev, dnode *init_next) {
+template <typename T> dnode<T>::dnode(T init_data) {
     data = init_data;
-    prev_node = init_prev;
-    next_node = init_next;
+    prev_node = nullptr;
+    next_node = nullptr;
 }
 
-int dnode::get_data() { return data; }
+template <typename T> void dnode<T>::set_data(const T &new_data) {
+    data = new_data;
+}
 
-dnode *dnode::get_prev() { return prev_node; }
+template <typename T> void dnode<T>::set_prev(dnode *new_prev) {
+    prev_node = new_prev;
+}
 
-dnode *dnode::get_next() { return next_node; }
+template <typename T> void dnode<T>::set_next(dnode *new_next) {
+    next_node = new_next;
+}
 
-void dnode::set_data(const int &new_data) { data = new_data; }
+template <typename T> T dnode<T>::get_data() { return data; }
 
-void dnode::set_prev(dnode *new_prev) { prev_node = new_prev; }
+template <typename T> dnode<T> *dnode<T>::get_prev() { return prev_node; }
 
-void dnode::set_next(dnode *new_next) { next_node = new_next; }
+template <typename T> dnode<T> *dnode<T>::get_next() { return next_node; }

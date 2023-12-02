@@ -1,12 +1,70 @@
 #include "dll.hpp"
 
-void dll::list_insert(dnode *prev_ptr, const int &entry) {}
+template <typename T> dll<T>::dll() {
+    head_ptr = nullptr;
+    tail_ptr = nullptr;
+    size = 0;
+}
 
-void dll::list_remove(dnode *target_ptr) {}
+template <typename T> dll<T>::~dll() { clear(); }
 
-dnode *dll::list_search(dnode *head_ptr, const int &target) {}
+template <typename T> void dll<T>::push_front(const T &val) {
+    dnode<T> *newNode = new dnode<T>(val);
+    if (empty()) {
+        head_ptr = tail_ptr = newNode;
+    } else {
+        newNode->next_node = head_ptr;
+        head_ptr->prev_node = newNode;
+        head_ptr = newNode;
+    }
+}
 
-void dll::list_copy(const dnode *source_ptr, dnode *&head_ptr,
-                    dnode *&tail_ptr) {}
+template <typename T> void dll<T>::push_back(const T &val) {
+    dnode<T> *newNode = new dnode<T>(val);
+    if (empty()) {
+        head_ptr = tail_ptr = newNode;
+    } else {
+        newNode->prev_node = tail_ptr;
+        tail_ptr->next_node = newNode;
+        tail_ptr = newNode;
+    }
+    size++;
+}
 
-void dll::list_clear(dnode *&head_ptr) {}
+template <typename T> void dll<T>::pop_front() {
+    if (!empty()) {
+        if (head_ptr == tail_ptr) {
+            head_ptr = tail_ptr = nullptr;
+        } else {
+            head_ptr = head_ptr->next_node;
+            head_ptr->prev_node = nullptr;
+        }
+    }
+}
+
+template <typename T> void dll<T>::pop_back() {
+    if (!empty()) {
+        if (head_ptr == tail_ptr) {
+            head_ptr = tail_ptr = nullptr;
+        } else {
+            tail_ptr = tail_ptr->prev_node;
+            tail_ptr->next_node = nullptr;
+        }
+    }
+}
+
+template <typename T> std::size_t dll<T>::size() const { return list_size; }
+
+template <typename T> bool dll<T>::empty() const {
+    return head_ptr == nullptr && tail_ptr == nullptr;
+}
+
+template <typename T> dnode<T> &dll<T>::begin() const { return head_ptr; }
+
+template <typename T> dnode<T> &dll<T>::end() const { return tail_ptr; }
+
+template <typename T> void dll<T>::clear() {
+    while (!empty()) {
+        pop_back();
+    }
+}
